@@ -2,7 +2,7 @@
 
 One UI element a day, designed and built in code — free to use in your own projects.
 
-![30 Days of UI](https://img.shields.io/badge/30%20Days%20of%20UI-Day%2012%2F30-blue)
+![30 Days of UI](https://img.shields.io/badge/30%20Days%20of%20UI-Day%2013%2F30-blue)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green)
 ![No build step](https://img.shields.io/badge/Build-None%20needed-lightgrey)
 
@@ -27,8 +27,9 @@ Every day ships as **one self-contained HTML file**. No framework, no build step
 | 10 | Onboarding: Ember | A three-slide fintech onboarding carousel: frosted-glass orange card over blurred 3D shards, swipe, arrow keys, dots, auto-advance and a Get started CTA. | [day-10-ember-onboarding.html](day-10-ember-onboarding.html) | Not posted yet |
 | 11 | Split-pane deploy card | A neutral split pane: light Preview card beside a dark Production card, sliding segmented control (Overview / Builds / Logs), live log tail and a Restart chip. | [day-11-split-deploy-card.html](day-11-split-deploy-card.html) | Not posted yet |
 | 12 | Get time back tile | A blueprint-grid feature tile with a pure-CSS glass stopwatch: hit play on the meeting recording and the violet wedge sweeps round, counting minutes saved. | [day-12-time-back-tile.html](day-12-time-back-tile.html) | Not posted yet |
+| 13 | Amber card deck | Three fanned feature cards: smoked-glass sides, an ember-glow front card, click or arrow keys to deal a new card forward, live-typing prompt and toggle chips. Text on the glass now passes AA (5.5:1, was 1.55:1 on the reference). | [day-13-amber-card-deck.html](day-13-amber-card-deck.html) | Not posted yet |
 
-New days land here every morning, in order. Days 1–12 are in; Day 13 is next.
+New days land here every morning, in order. Days 1–13 are in; Day 14 is next.
 
 ## How to use it
 
