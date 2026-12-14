@@ -2,7 +2,7 @@
 
 One UI element a day, designed and built in code — free to use in your own projects.
 
-![30 Days of UI](https://img.shields.io/badge/30%20Days%20of%20UI-Day%2014%2F30-blue)
+![30 Days of UI](https://img.shields.io/badge/30%20Days%20of%20UI-Day%2015%2F30-blue)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green)
 ![No build step](https://img.shields.io/badge/Build-None%20needed-lightgrey)
 
@@ -27,10 +27,11 @@ Every day ships as **one self-contained HTML file**. No framework, no build step
 | 10 | Onboarding: Ember | A three-slide fintech onboarding carousel: frosted-glass orange card over blurred 3D shards, swipe, arrow keys, dots, auto-advance and a Get started CTA. | [day-10-ember-onboarding.html](day-10-ember-onboarding.html) | Not posted yet |
 | 11 | Split-pane deploy card | A neutral split pane: light Preview card beside a dark Production card, sliding segmented control (Overview / Builds / Logs), live log tail and a Restart chip. | [day-11-split-deploy-card.html](day-11-split-deploy-card.html) | Not posted yet |
 | 12 | Get time back tile | A blueprint-grid feature tile with a pure-CSS glass stopwatch: hit play on the meeting recording and the violet wedge sweeps round, counting minutes saved. | [day-12-time-back-tile.html](day-12-time-back-tile.html) | Not posted yet |
-| 13 | Amber card deck | Three fanned feature cards: smoked-glass sides, an ember-glow front card, click or arrow keys to deal a new card forward, live-typing prompt and toggle chips. Text on the glass now passes AA (5.5:1, was 1.55:1 on the reference). | [day-13-amber-card-deck.html](day-13-amber-card-deck.html) | Not posted yet |
-| 14 | Footer: Kindred | A particle-field footer: two figures, a tree and rolling hills drawn in 48k grains. A soft breeze peels grains off and they drift away and re-form; your cursor is a gust. | [day-14-footer-kindred.html](day-14-footer-kindred.html) | Not posted yet |
+| 13 | Amber card deck | Three fanned feature cards: smoked-glass sides, an ember-glow front card, click or arrow keys to deal a new card forward, live-typing prompt and toggle chips. Text on the glass now passes AA (5.5:1, was 1.55:1 on the reference). | [day-13-amber-card-deck.html](day-13-amber-card-deck.html) | [X](https://x.com/sam_mehrany/status/2129965746763571485) · [LinkedIn](https://www.linkedin.com/posts/sam-mehrany_uidesign-productdesign-uxdesign-ugcPost-7535730903562764288-xveT/) |
+| 14 | Footer: Kindred | A particle-field footer: two figures, a tree and rolling hills drawn in 48k grains. A soft breeze peels grains off and they drift away and re-form; your cursor is a gust. | [day-14-footer-kindred.html](day-14-footer-kindred.html) | [X](https://x.com/sam_mehrany/status/2132510021972045861) · [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7538275830905532417/) |
+| 15 | Glass folder fan | A perspective row of frosted-glass folders: click or use the arrow keys and the chosen folder turns solid green glass while a frost stat card glides over and counts up its percentage. Card text passes AA (the reference's title sat at 2.77:1). | [day-15-glass-folder-fan.html](day-15-glass-folder-fan.html) | Not posted yet |
 
-New days land here every morning, in order. Days 1–14 are in; Day 15 is next.
+New days land here every morning, in order. Days 1–15 are in; Day 16 is next.
 
 ## How to use it
 

@@ -1,0 +1,21 @@
+<div #root class="ff" tabindex="0" (keydown)="onKey($event)" aria-label="Contract collections. Use left and right arrows to choose a folder.">
+  <div class="ff-row">
+    @for (d of folders; track d.name; let i = $index) {
+      <button #folder class="ff-folder" [attr.aria-pressed]="i === sel" [attr.aria-label]="d.name + ', ' + d.people + ' people'"
+        (click)="select(i)" [style.--x]="(i - (folders.length - 1) / 2) * gap" [style.z-index]="i">
+        <span class="tab"></span>
+        <span class="body">
+          <span class="docs"><i></i><i></i><i></i><i></i></span>
+          <span class="meta"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><circle cx="16.5" cy="9.5" r="2.6"/><path d="M2.5 19c.6-3.6 3.2-5.6 6.5-5.6s5.9 2 6.5 5.6zM15 13.6c3 0 5.6 1.6 6.3 5.4h-4.4c-.3-2-1-3.8-1.9-5.4z"/></svg>{{ d.people }}</span>
+          <span class="name">{{ d.name }}</span>
+        </span>
+      </button>
+    }
+  </div>
+  <article class="ff-card" [class.swap]="swapping" aria-live="polite" [style.--cx]="pos.x + 'px'" [style.--cy]="pos.y + 'px'">
+    <h3>{{ current.name }}</h3><p class="dates">{{ current.dates }}</p>
+    <p class="pct"><span>{{ pct }}</span><small>%</small></p><p class="lbl">reviewed this quarter</p>
+    <button class="go" aria-label="Open folder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <span class="dot" aria-hidden="true"></span>
+  </article>
+</div>
