@@ -2,7 +2,7 @@
 
 One UI element a day, designed and built in code — free to use in your own projects.
 
-![30 Days of UI](https://img.shields.io/badge/30%20Days%20of%20UI-Day%2013%2F30-blue)
+![30 Days of UI](https://img.shields.io/badge/30%20Days%20of%20UI-Day%2014%2F30-blue)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green)
 ![No build step](https://img.shields.io/badge/Build-None%20needed-lightgrey)
 
@@ -28,8 +28,9 @@ Every day ships as **one self-contained HTML file**. No framework, no build step
 | 11 | Split-pane deploy card | A neutral split pane: light Preview card beside a dark Production card, sliding segmented control (Overview / Builds / Logs), live log tail and a Restart chip. | [day-11-split-deploy-card.html](day-11-split-deploy-card.html) | Not posted yet |
 | 12 | Get time back tile | A blueprint-grid feature tile with a pure-CSS glass stopwatch: hit play on the meeting recording and the violet wedge sweeps round, counting minutes saved. | [day-12-time-back-tile.html](day-12-time-back-tile.html) | Not posted yet |
 | 13 | Amber card deck | Three fanned feature cards: smoked-glass sides, an ember-glow front card, click or arrow keys to deal a new card forward, live-typing prompt and toggle chips. Text on the glass now passes AA (5.5:1, was 1.55:1 on the reference). | [day-13-amber-card-deck.html](day-13-amber-card-deck.html) | Not posted yet |
+| 14 | Footer: Kindred | A particle-field footer: two figures, a tree and rolling hills drawn in 48k grains. A soft breeze peels grains off and they drift away and re-form; your cursor is a gust. | [day-14-footer-kindred.html](day-14-footer-kindred.html) | Not posted yet |
 
-New days land here every morning, in order. Days 1–13 are in; Day 14 is next.
+New days land here every morning, in order. Days 1–14 are in; Day 15 is next.
 
 ## How to use it
 
