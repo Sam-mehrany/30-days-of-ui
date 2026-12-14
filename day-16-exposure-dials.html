@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 16 · Exposure dials</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--tray:#05060a;--amber:#c8822e;--amber-hi:#e0a93a;--ink-a:#2a0600;--lab-a:#3d1a02;--num:#d9d3d4;--red:#e0574f;--grey:#2c3134}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#0b0b0d;display:grid;place-items:center;font-family:Inter,system-ui,sans-serif}
+.cam{position:relative;width:400px;height:800px;border-radius:48px;background:#000;overflow:hidden;box-shadow:0 0 0 10px #1b1c1f,0 0 0 11px #3a3b40,0 40px 80px rgba(0,0,0,.6);user-select:none;-webkit-user-select:none}
+/* viewfinder */
+.vf{position:absolute;inset:0 0 auto 0;height:470px;overflow:hidden;filter:brightness(var(--b,1)) contrast(var(--c,1)) saturate(var(--s,1));transition:filter .35s ease}
+.vf .wall{position:absolute;inset:0;background:linear-gradient(180deg,#d9d6d2 0%,#c9c6c2 55%,#a9a5a0 100%)}
+.vf .window{position:absolute;right:-20px;top:170px;width:150px;height:260px;background:linear-gradient(180deg,#f4f6f8,#e3e8ec);box-shadow:inset 0 0 0 8px #8d8f92}
+.vf .window::after{content:"";position:absolute;left:0;right:0;top:120px;height:8px;background:#8d8f92}
+.vf .cord{position:absolute;left:150px;top:0;width:3px;height:150px;background:#2a2a2a}
+.vf .lamp{position:absolute;left:96px;top:146px;width:112px;height:100px;border-radius:46% 46% 40% 40%;
+ background:radial-gradient(60% 55% at 50% 40%,#fff,#f1efea 60%,#d8d4cc);box-shadow:0 0 50px rgba(255,248,230,.65)}
+.vf .lamp::before{content:"";position:absolute;inset:16px 8px;border-top:2px solid rgba(0,0,0,.08);border-bottom:2px solid rgba(0,0,0,.08);border-radius:50%}
+.vf .shelf{position:absolute;left:0;top:405px;width:240px;height:10px;background:#5b4a3b}
+.vf .frame{position:absolute;left:40px;top:350px;width:46px;height:55px;background:#2b2b2b;box-shadow:inset 0 0 0 5px #111}
+.vf .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.vf .flash.on{animation:flash .45s ease-out}
+@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+.grid{position:absolute;inset:0 0 auto 0;height:470px;pointer-events:none;
+ background:linear-gradient(90deg,transparent calc(33.33% - .5px),rgba(255,255,255,.25) 0,rgba(255,255,255,.25) calc(33.33% + .5px),transparent 0,transparent calc(66.66% - .5px),rgba(255,255,255,.25) 0,rgba(255,255,255,.25) calc(66.66% + .5px),transparent 0),
+ linear-gradient(180deg,transparent calc(33.33% - .5px),rgba(255,255,255,.25) 0,rgba(255,255,255,.25) calc(33.33% + .5px),transparent 0,transparent calc(66.66% - .5px),rgba(255,255,255,.25) 0,rgba(255,255,255,.25) calc(66.66% + .5px),transparent 0)}
+.count{position:absolute;right:18px;top:20px;font:600 12px "JetBrains Mono",monospace;color:#fff;background:rgba(0,0,0,.45);padding:5px 9px;border-radius:999px}
+/* tray */
+.tray{position:absolute;left:0;right:0;bottom:0;height:372px;background:var(--tray);border-radius:22px 22px 0 0;padding:12px 14px 0}
+.tray .grab{width:36px;height:4px;border-radius:2px;background:#3a3d42;margin:0 auto 10px}
+.readout{background:var(--amber);border-radius:14px;padding:12px 14px 10px;color:var(--ink-a)}
+.readout .vals{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.readout button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;border-radius:8px;padding:2px 0}
+.readout button:focus-visible{outline:2px solid var(--ink-a)}
+.readout b{display:block;font:700 22px/1.1 "JetBrains Mono",monospace;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.readout small{display:block;font:500 12px Inter,sans-serif;color:var(--lab-a);margin-top:2px}
+.readout .row{display:flex;align-items:center;justify-content:space-between;margin-top:9px;font:600 11px "JetBrains Mono",monospace;color:var(--lab-a)}
+.readout .row strong{color:var(--ink-a)}
+.meter{position:relative;width:132px;height:14px;display:flex;align-items:center;gap:0}
+.meter .ticks{flex:1;height:10px;background:repeating-linear-gradient(90deg,var(--lab-a) 0 1.5px,transparent 1.5px 6.4px);opacity:.75}
+.meter .needle{position:absolute;top:-1px;left:calc(50% + var(--m,0) * 18px);width:3px;height:16px;margin-left:-1.5px;background:var(--ink-a);border-radius:2px;transition:left .35s cubic-bezier(.3,1.4,.5,1)}
+.meter span{padding:0 4px}
+/* dials */
+.dials{position:relative;height:178px;margin-top:4px}
+.dial{position:absolute;border-radius:50%;cursor:grab;touch-action:none;outline:none}
+.dial:active{cursor:grabbing}
+.dial:focus-visible{box-shadow:0 0 0 2px var(--amber-hi)}
+.dial.iso{left:22px;top:44px;width:112px;height:112px}
+.dial.sh{right:6px;top:6px;width:170px;height:170px}
+.dial svg{width:100%;height:100%;overflow:visible}
+.dial .face{fill:#000;stroke:#26282c}
+.dial .rot{transition:transform .35s cubic-bezier(.25,1.2,.5,1);transform-origin:0 0}
+.dial.drag .rot{transition:none}
+.dial .lbl,.dial text{pointer-events:none}
+.dial text{fill:var(--num);font:600 11px "JetBrains Mono",monospace;text-anchor:middle;dominant-baseline:middle}
+.dial text.on{fill:var(--amber-hi)}
+.dial .hub{fill:#e8e4e4}
+.dial .idx{fill:var(--red)}
+.dial .lbl{fill:#8f9399;font:500 9px Inter,sans-serif;letter-spacing:.12em}
+.link{position:absolute;left:150px;top:96px;display:flex;gap:10px}
+.link i{display:block;width:12px;height:3px;border-radius:2px;background:var(--amber)}
+.ruler{position:absolute;left:28px;top:8px;width:96px;height:14px;background:repeating-linear-gradient(90deg,#5c6066 0 1.5px,transparent 1.5px 7px)}
+/* bottom row */
+.controls{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding:0 4px}
+.modes{display:flex;gap:6px;background:#111317;border-radius:12px;padding:4px}
+.modes button{width:44px;height:38px;border-radius:9px;border:0;background:transparent;color:#a7abb1;cursor:pointer;display:grid;place-items:center}
+.modes button[aria-pressed="true"]{background:var(--amber-hi);color:var(--ink-a)}
+.modes svg{width:20px;height:20px}
+.shutter{width:64px;height:64px;border-radius:50%;border:0;background:#ece6e7;box-shadow:0 0 0 4px var(--tray),0 0 0 6px #3a3d42;cursor:pointer;transition:transform .12s}
+.shutter:active,.shutter.press{transform:scale(.9)}
+.sec{display:flex;gap:10px}
+.sec button{display:grid;justify-items:center;gap:4px;background:none;border:0;cursor:pointer;color:#9ca0a6;font:600 9px "JetBrains Mono",monospace;letter-spacing:.06em}
+.sec button i{display:block;width:30px;height:30px;border-radius:50%;background:var(--grey);box-shadow:inset 0 0 0 1px #464b50;transition:background .2s}
+.sec button:hover i,.sec button[aria-pressed="true"] i{background:#4a5055}
+.sec button[aria-pressed="true"]{color:var(--amber-hi)}
+@media (prefers-reduced-motion:reduce){.vf,.dial .rot,.meter .needle{transition:none}.vf .flash.on{animation:none}}
+</style></head><body>
+<div class="cam" aria-label="Manual camera">
+ <div class="vf"><div class="wall"></div><div class="window"></div><div class="cord"></div><div class="lamp"></div><div class="frame"></div><div class="shelf"></div><div class="flash"></div></div>
+ <div class="grid" hidden></div>
+ <div class="count" aria-live="polite">36</div>
+ <section class="tray">
+  <div class="grab"></div>
+  <div class="readout">
+   <div class="vals">
+    <button class="ap" aria-label="Aperture, tap to change"><b>f/2.8</b><small>Aperture</small></button>
+    <div><b class="iso-v">400</b><small>ISO</small></div>
+    <div><b class="sh-v">500</b><small>Shutter</small></div>
+   </div>
+   <div class="row"><span>EV <strong class="ev">10.0</strong></span>
+    <span class="meter" aria-hidden="true"><span>-3</span><span class="ticks"></span><span>+3</span><span class="needle"></span></span>
+    <span>MODE <strong class="mode">MATRIX</strong></span></div>
+  </div>
+  <div class="dials">
+   <div class="ruler"></div>
+   <div class="dial iso" tabindex="0" role="slider" aria-label="ISO"></div>
+   <div class="link"><i></i><i></i></div>
+   <div class="dial sh" tabindex="0" role="slider" aria-label="Shutter speed"></div>
+  </div>
+  <div class="controls">
+   <div class="modes">
+    <button aria-pressed="true" aria-label="Matrix metering" data-mode="MATRIX"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M3 9h3M18 9h3M3 15h3M18 15h3"/></svg></button>
+    <button aria-pressed="false" aria-label="Spot metering" data-mode="SPOT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></button>
+   </div>
+   <button class="shutter" aria-label="Take photo"></button>
+   <div class="sec">
+    <button aria-pressed="false" class="pro"><i></i>GRID</button>
+    <button class="reset"><i></i>RESET</button>
+    <button aria-pressed="false" class="lock"><i></i>LOCK</button>
+   </div>
+  </div>
+ </section>
+</div>
+<script>
+(()=>{
+const ISO=[100,200,400,800,1600,3200,6400], SH=[30,60,125,250,500,1000,2000,4000], AP=[1.4,2,2.8,4,5.6,8];
+const SCENE={MATRIX:10,SPOT:10.6};          // the light in the room, as EV100
+const DEF={iso:2,sh:4,ap:2};
+const st={...DEF,mode:'MATRIX',shots:36,locked:false};
+const $=s=>document.querySelector(s);
+const cam=$('.cam'),vf=$('.vf');
+function buildDial(el,vals,step,r,size,label){
+ const c=size/2;let t='';
+ vals.forEach((v,i)=>{const a=(i*step-90)*Math.PI/180;t+=`<text x="${Math.cos(a)*r}" y="${Math.sin(a)*r}" transform="rotate(${i*step+0} ${Math.cos(a)*r} ${Math.sin(a)*r})">${v}</text>`});
+ let ticks='';for(let d=0;d<360;d+=6){const a=d*Math.PI/180,r1=c-4,r2=c-(d%30?7:10);ticks+=`<line x1="${Math.cos(a)*r1}" y1="${Math.sin(a)*r1}" x2="${Math.cos(a)*r2}" y2="${Math.sin(a)*r2}" stroke="#4a4d52" stroke-width="1"/>`}
+ el.innerHTML=`<svg viewBox="${-c} ${-c} ${size} ${size}"><circle class="face" r="${c-1}"/><g class="rot">${ticks}${t}</g>
+ <path class="idx" d="M0 ${-c+6} l-5 -9 h10z"/><circle class="hub" r="${size*.07}"/><text class="lbl" y="${size*.2}">${label}</text></svg>`;
+}
+buildDial($('.dial.iso'),ISO.map(v=>v>=1000?v/1000+'K':v),45,37,112,'ISO');
+buildDial($('.dial.sh'),SH.map(v=>v>=1000?v/1000+'K':v),36,60,170,'1/S');
+const dials={iso:{el:$('.dial.iso'),n:ISO.length,step:45},sh:{el:$('.dial.sh'),n:SH.length,step:36}};
+function ev(){const N=AP[st.ap],t=1/SH[st.sh];return Math.log2(N*N/t)-Math.log2(ISO[st.iso]/100)}
+function render(){
+ const e=ev(),off=Math.max(-3,Math.min(3,SCENE[st.mode]-e));
+ $('.ap b').textContent='f/'+AP[st.ap];$('.iso-v').textContent=ISO[st.iso];$('.sh-v').textContent=SH[st.sh];
+ $('.ev').textContent=e.toFixed(1);$('.mode').textContent=st.mode;
+ $('.meter').style.setProperty('--m',(off/3*3.3).toFixed(2));
+ vf.style.setProperty('--b',Math.pow(2,off*.4).toFixed(3));
+ vf.style.setProperty('--c',(1+Math.abs(off)*.04).toFixed(3));
+ vf.style.setProperty('--s',(1-Math.max(0,off)*.12).toFixed(3));
+ for(const k in dials){const d=dials[k],g=d.el.querySelector('.rot');g.style.transform=`rotate(${-st[k]*d.step}deg)`;
+  g.querySelectorAll('text').forEach((tx,i)=>tx.classList.toggle('on',i===st[k]));
+  d.el.setAttribute('aria-valuetext',k==='iso'?'ISO '+ISO[st.iso]:'1/'+SH[st.sh]+' second')}
+}
+function set(k,i){if(st.locked)return;const n=dials[k]?dials[k].n:AP.length;st[k]=Math.max(0,Math.min(n-1,i));render()}
+// drag to turn
+for(const k in dials){const d=dials[k],el=d.el;let start=null;
+ const ang=e=>{const r=el.getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI};
+ el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);start={last:ang(e),turned:0,i:st[k]};el.classList.add('drag')});
+ el.addEventListener('pointermove',e=>{if(!start)return;const a=ang(e);let da=a-start.last;if(da>180)da-=360;if(da<-180)da+=360;
+  start.last=a;start.turned+=da;   // accumulate, so a long turn never wraps
+  const i=Math.max(0,Math.min(d.n-1,start.i-Math.round(start.turned/d.step)));if(i!==st[k])set(k,i);
+  if(!st.locked)el.querySelector('.rot').style.transform=`rotate(${-start.i*d.step+start.turned}deg)`});
+ const end=()=>{if(!start)return;start=null;el.classList.remove('drag');render()};
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+ el.addEventListener('wheel',e=>{e.preventDefault();set(k,st[k]+(e.deltaY>0?1:-1))},{passive:false});
+ el.addEventListener('keydown',e=>{if(['ArrowRight','ArrowUp'].includes(e.key)){set(k,st[k]+1);e.preventDefault()}if(['ArrowLeft','ArrowDown'].includes(e.key)){set(k,st[k]-1);e.preventDefault()}});
+}
+$('.ap').addEventListener('click',()=>set('ap',(st.ap+1)%AP.length));
+document.querySelectorAll('.modes button').forEach(b=>b.addEventListener('click',()=>{st.mode=b.dataset.mode;
+ document.querySelectorAll('.modes button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
+$('.shutter').addEventListener('click',()=>{const f=$('.flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');
+ st.shots=st.shots>1?st.shots-1:36;$('.count').textContent=st.shots});
+$('.pro').addEventListener('click',e=>{const g=$('.grid');g.hidden=!g.hidden;e.currentTarget.setAttribute('aria-pressed',!g.hidden)});
+$('.lock').addEventListener('click',e=>{st.locked=!st.locked;e.currentTarget.setAttribute('aria-pressed',st.locked)});
+$('.reset').addEventListener('click',()=>{if(st.locked)return;Object.assign(st,DEF);render()});
+render();
+})();
+</script>
+</body></html>

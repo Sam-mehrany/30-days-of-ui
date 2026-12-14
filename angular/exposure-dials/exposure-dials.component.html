@@ -1,0 +1,65 @@
+<div class="cam" aria-label="Manual camera">
+  <div class="vf" [style.filter]="x.filter">
+    <div class="wall"></div><div class="window"></div><div class="cord"></div><div class="lamp"></div><div class="frame"></div><div class="shelf"></div>
+    @for (f of [flash]; track f) { <div class="flash" [class.on]="flash > 0"></div> }
+  </div>
+  <div class="grid" [hidden]="!grid"></div>
+  <div class="count" aria-live="polite">{{ shots }}</div>
+  <section class="tray">
+    <div class="grab"></div>
+    <div class="readout">
+      <div class="vals">
+        <button class="ap" aria-label="Aperture, tap to change" (click)="nextAperture()"><b>f/{{ AP[s.ap] }}</b><small>Aperture</small></button>
+        <div><b>{{ ISO[s.iso] }}</b><small>ISO</small></div>
+        <div><b>{{ SH[s.sh] }}</b><small>Shutter</small></div>
+      </div>
+      <div class="row">
+        <span>EV <strong>{{ x.ev }}</strong></span>
+        <span class="meter" aria-hidden="true" [style.--m]="x.needle"><span>-3</span><span class="ticks"></span><span>+3</span><span class="needle"></span></span>
+        <span>MODE <strong>{{ mode }}</strong></span>
+      </div>
+    </div>
+    <div class="dials">
+      <div class="ruler"></div>
+      <div #isoDial [class]="'dial iso' + (live.iso !== null ? ' drag' : '')" tabindex="0" role="slider" aria-label="ISO"
+        [attr.aria-valuetext]="'ISO ' + ISO[s.iso]" (keydown)="keyTurn('iso', $event)" (wheel)="$event.preventDefault(); set('iso', s.iso + ($event.deltaY > 0 ? 1 : -1))">
+        <svg [attr.viewBox]="box('iso')">
+          <circle class="face" [attr.r]="DIALS.iso.size / 2 - 1" />
+          <g class="rot" [style.transform]="'rotate(' + (live.iso ?? -s.iso * DIALS.iso.step) + 'deg)'">
+            @for (t of ticks.iso; track $index) { <line [attr.x1]="t.x1" [attr.y1]="t.y1" [attr.x2]="t.x2" [attr.y2]="t.y2" stroke="#4a4d52" stroke-width="1" /> }
+            @for (l of labels.iso; track $index; let i = $index) { <text [attr.x]="l.x" [attr.y]="l.y" [attr.transform]="l.rotate" [class.on]="i === s.iso">{{ l.text }}</text> }
+          </g>
+          <path class="idx" [attr.d]="'M0 ' + (-DIALS.iso.size / 2 + 6) + ' l-5 -9 h10z'" />
+          <circle class="hub" [attr.r]="DIALS.iso.size * 0.07" />
+          <text class="lbl" [attr.y]="DIALS.iso.size * 0.2">{{ DIALS.iso.label }}</text>
+        </svg>
+      </div>
+      <div class="link"><i></i><i></i></div>
+      <div #shDial [class]="'dial sh' + (live.sh !== null ? ' drag' : '')" tabindex="0" role="slider" aria-label="Shutter speed"
+        [attr.aria-valuetext]="'1/' + SH[s.sh] + ' second'" (keydown)="keyTurn('sh', $event)" (wheel)="$event.preventDefault(); set('sh', s.sh + ($event.deltaY > 0 ? 1 : -1))">
+        <svg [attr.viewBox]="box('sh')">
+          <circle class="face" [attr.r]="DIALS.sh.size / 2 - 1" />
+          <g class="rot" [style.transform]="'rotate(' + (live.sh ?? -s.sh * DIALS.sh.step) + 'deg)'">
+            @for (t of ticks.sh; track $index) { <line [attr.x1]="t.x1" [attr.y1]="t.y1" [attr.x2]="t.x2" [attr.y2]="t.y2" stroke="#4a4d52" stroke-width="1" /> }
+            @for (l of labels.sh; track $index; let i = $index) { <text [attr.x]="l.x" [attr.y]="l.y" [attr.transform]="l.rotate" [class.on]="i === s.sh">{{ l.text }}</text> }
+          </g>
+          <path class="idx" [attr.d]="'M0 ' + (-DIALS.sh.size / 2 + 6) + ' l-5 -9 h10z'" />
+          <circle class="hub" [attr.r]="DIALS.sh.size * 0.07" />
+          <text class="lbl" [attr.y]="DIALS.sh.size * 0.2">{{ DIALS.sh.label }}</text>
+        </svg>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="modes">
+        <button [attr.aria-pressed]="mode === 'MATRIX'" aria-label="Matrix metering" (click)="mode = 'MATRIX'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M3 9h3M18 9h3M3 15h3M18 15h3"/></svg></button>
+        <button [attr.aria-pressed]="mode === 'SPOT'" aria-label="Spot metering" (click)="mode = 'SPOT'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></button>
+      </div>
+      <button class="shutter" aria-label="Take photo" (click)="shoot()"></button>
+      <div class="sec">
+        <button [attr.aria-pressed]="grid" (click)="grid = !grid"><i></i>GRID</button>
+        <button (click)="reset()"><i></i>RESET</button>
+        <button [attr.aria-pressed]="locked" (click)="locked = !locked"><i></i>LOCK</button>
+      </div>
+    </div>
+  </section>
+</div>
